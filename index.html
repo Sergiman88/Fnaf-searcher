@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Archivo Fazbear · Enciclopedia FNAF</title>
+<style>
+:root{color-scheme:dark;--bg:#0a0908;--panel:#15110f;--line:#2e2520;--tx:#e8e0d6;--mut:#9a8d80;--ac:#d9822b;--rd:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);z-index:50}
+.mono{font-family:"Courier New",monospace}
+header.top{position:sticky;top:0;z-index:20;background:rgba(10,9,8,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:18px;align-items:center;padding:12px 20px;flex-wrap:wrap}
+.logo{font:700 18px "Courier New",monospace;color:var(--ac);letter-spacing:2px}
+.logo i{color:var(--rd);font-style:normal;animation:blink 1.4s infinite}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+nav a{color:var(--mut);text-decoration:none;padding:6px 12px;border:1px solid transparent;border-radius:4px;font-size:14px}
+nav a:hover{color:var(--tx);border-color:var(--line)}
+@keyframes blink{50%{opacity:.15}}
+.hero{position:relative;min-height:78vh;display:grid;place-items:center;text-align:center;padding:60px 20px;background:radial-gradient(ellipse at 50% 30%,#2a1a0c 0,var(--bg) 65%);overflow:hidden}
+.hero::before{content:"";position:absolute;left:50%;top:-40px;width:320px;height:520px;transform:translateX(-50%);background:linear-gradient(#ffd9a033,transparent 80%);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);animation:flick 5s infinite}
+@keyframes flick{0%,100%{opacity:.9}8%{opacity:.2}10%{opacity:.8}45%{opacity:.7}47%{opacity:.1}50%{opacity:.9}}
+.hero h1{position:relative;margin:0;font:800 clamp(34px,8vw,84px)/1.05 "Courier New",monospace;letter-spacing:3px;text-transform:uppercase;text-shadow:0 0 22px #d9822b66}
+.hero h1 span{color:var(--ac)}
+.hero p{position:relative;max-width:620px;margin:18px auto 26px;color:var(--mut)}
+.cam{position:relative;display:inline-block;font:13px "Courier New",monospace;color:var(--rd);border:1px solid var(--rd);padding:3px 10px;margin-bottom:18px}
+.btn{display:inline-block;background:var(--ac);color:#150d05;font-weight:700;text-decoration:none;padding:11px 22px;border-radius:4px;border:0;cursor:pointer;font-size:15px}
+.btn.o{background:none;color:var(--ac);border:1px solid var(--ac)}
+.stats{display:flex;justify-content:center;gap:34px;flex-wrap:wrap;margin-top:34px;position:relative}
+.stats b{display:block;font:700 30px "Courier New",monospace;color:var(--ac)}
+.stats small{color:var(--mut)}
+section{max-width:1150px;margin:0 auto;padding:64px 20px}
+h2{font:700 clamp(24px,4vw,36px) "Courier New",monospace;margin:0 0 6px;text-transform:uppercase;letter-spacing:2px}
+h2::before{content:"> ";color:var(--ac)}
+.sub{color:var(--mut);margin:0 0 26px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+input,select{background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:4px;padding:10px 12px;font:inherit}
+input{flex:1;min-width:200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;cursor:pointer;transition:.2s;display:flex;flex-direction:column}
+.card:hover{border-color:var(--ac);transform:translateY(-3px)}
+.art{height:110px;display:grid;place-items:center;font:800 46px "Courier New",monospace;color:#ffffff22;position:relative}
+.art em{position:absolute;left:10px;top:8px;font:12px "Courier New",monospace;color:#fff9;font-style:normal;background:#0008;padding:2px 7px;border-radius:3px}
+.card .b{padding:14px;flex:1;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:17px}
+.tag{font:12px "Courier New",monospace;color:var(--ac)}
+.card p{margin:0;color:var(--mut);font-size:14px}
+.tl{border-left:2px solid var(--line);margin-left:8px;padding-left:22px;display:grid;gap:16px}
+.tl div{position:relative;font-size:15px}
+.tl div::before{content:"";position:absolute;left:-29px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--ac)}
+.tl b{font-family:"Courier New",monospace;color:var(--ac)}
+.film{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.film .card{cursor:default}
+.film .art{height:150px;font-size:60px}
+.film .card:hover{transform:none}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.links a{font-size:13px;color:var(--ac);border:1px solid var(--ac);border-radius:4px;padding:5px 10px;text-decoration:none}
+.links a:hover{background:var(--ac);color:#150d05}
+.note{background:#1c1410;border:1px dashed var(--line);padding:14px 16px;border-radius:6px;color:var(--mut);font-size:14px;margin-top:22px}
+dialog{background:var(--panel);color:var(--tx);border:1px solid var(--ac);border-radius:8px;max-width:600px;width:92%;padding:0}
+dialog::backdrop{background:#000c}
+.m{padding:24px}
+.m h3{margin:0 0 4px;font:700 24px "Courier New",monospace}
+.m h4{margin:16px 0 4px;color:var(--ac);font-family:"Courier New",monospace}
+.x{float:right;background:none;border:0;color:var(--mut);font-size:26px;cursor:pointer}
+footer{border-top:1px solid var(--line);text-align:center;padding:30px 20px;color:var(--mut);font-size:13px}
+.empty{color:var(--mut);padding:20px;display:none}
+.ai{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.ai input{border-color:var(--ac)}
+#aiout{margin-bottom:22px}
+#aiout .card{cursor:default;max-width:520px;border-color:var(--ac)}
+#aiout .card:hover{transform:none}
+.aitag{font:11px 'Courier New',monospace;background:var(--ac);color:#150d05;padding:2px 7px;border-radius:3px;align-self:flex-start}
+.spin{color:var(--ac);font-family:'Courier New',monospace}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="logo">ARCHIVO FAZBEAR<i>●</i> REC</div>
+ <nav><a href="#juegos">Juegos</a><a href="#cronologia">Cronología</a><a href="#peliculas">Películas</a><a href="#fangames">Fan-games</a></nav>
+</header>
+
+<div class="hero">
+ <div>
+  <div class="cam mono">CAM 01 · 12:00 AM</div>
+  <h1>Five Nights<br>at <span>Freddy’s</span></h1>
+  <p>La enciclopedia de fans para consultar la historia, el año de lanzamiento y dónde conseguir cada juego, película y fan-game de la saga.</p>
+  <a class="btn" href="#juegos">Explorar los juegos</a> <a class="btn o" href="#fangames">Fan-games</a>
+  <div class="stats"><div><b>2014</b><small>Primer juego</small></div><div><b>15+</b><small>Juegos</small></div><div><b>2</b><small>Películas</small></div></div>
+ </div>
+</div>
+
+<section id="juegos">
+ <h2>Juegos oficiales</h2>
+ <p class="sub">Toca una tarjeta para ver su historia y enlaces. Todos los enlaces llevan a tiendas oficiales.</p>
+ <div class="tools">
+  <input id="q" placeholder="Buscar juego…" aria-label="Buscar">
+  <select id="f"><option value="">Todos los géneros</option><option>Survival horror</option><option>Realidad virtual</option><option>Spin-off</option><option>Móvil</option></select>
+ </div>
+ <div class="grid" id="games"></div>
+ <p class="empty" id="empty">No se encontró ningún juego.</p>
+</section>
+
+<section id="cronologia">
+ <h2>Cronología de lanzamientos</h2>
+ <p class="sub">El orden en que salieron los juegos (no el orden de la historia interna).</p>
+ <div class="tl" id="tl"></div>
+</section>
+
+<section id="peliculas">
+ <h2>Películas</h2>
+ <p class="sub">La saga dio el salto al cine con dos entregas dirigidas por Emma Tammi.</p>
+ <div class="film">
+  <div class="card"><div class="art" style="background:linear-gradient(135deg,#3b1a0f,#120a07)"><em>2023</em>I</div><div class="b"><h3>Five Nights at Freddy’s</h3><span class="tag">Estreno: 27 oct 2023 · Terror</span><p>Mike, un vigilante nocturno con un pasado traumático, acepta un empleo en una pizzería abandonada. Pronto descubre que los animatrónicos esconden secretos ligados a desapariciones de niños. Está inspirada en el primer juego, con Scott Cawthon como coguionista y productor.</p><div class="links"><a href="https://www.imdb.com/find/?q=Five%20Nights%20at%20Freddy%27s%202023" target="_blank" rel="noopener">Ficha en IMDb</a><a href="https://www.youtube.com/results?search_query=five+nights+at+freddys+pelicula+trailer+oficial" target="_blank" rel="noopener">Tráiler</a></div></div></div>
+  <div class="card"><div class="art" style="background:linear-gradient(135deg,#0f2a3b,#07100f)"><em>2025</em>II</div><div class="b"><h3>Five Nights at Freddy’s 2</h3><span class="tag">Estreno: 5 dic 2025 · Terror</span><p>Continuación de la primera película, que retoma a sus protagonistas años después e introduce elementos del universo del segundo juego. Vuelve Emma Tammi como directora y Scott Cawthon participa en el guion.</p><div class="links"><a href="https://www.imdb.com/find/?q=Five%20Nights%20at%20Freddy%27s%202%202025" target="_blank" rel="noopener">Ficha en IMDb</a><a href="https://www.youtube.com/results?search_query=five+nights+at+freddys+2+trailer+oficial" target="_blank" rel="noopener">Tráiler</a></div></div></div>
+ </div>
+ <p class="note">Para verlas, busca en plataformas legales de alquiler o streaming disponibles en tu país (por ejemplo JustWatch te dice dónde están).</p>
+</section>
+
+<section id="fangames">
+ <h2>Fan-games</h2>
+ <p class="sub">Juegos creados por la comunidad. Scott Cawthon permitió y apoyó muchos proyectos de fans; búscalos siempre en sus páginas oficiales.</p>
+ <div class="ai"><input id="fq" placeholder="Nombre o enlace de cualquier fan-game (Game Jolt, Steam, itch.io)…" aria-label="Buscar fan-game"><button class="btn" id="fb" onclick="aiSearch()">Buscar</button></div>
+ <div id="aiout"></div>
+ <div class="grid" id="fan"></div>
+ <p class="note">Recomendación: descarga solo desde Steam, Game Jolt o la página del creador. Evita webs de “descarga gratis” de terceros: suelen traer malware.</p>
+</section>
+
+<footer>Proyecto de fans sin ánimo de lucro. Five Nights at Freddy’s es propiedad de Scott Cawthon / Steel Wool Studios / Blumhouse. Datos de lanzamiento orientativos; confirma en la tienda oficial.</footer>
+
+<dialog id="dlg"><div class="m" id="mb"></div></dialog>
+
+<script>
+const S=id=>"https://store.steampowered.com/app/"+id+"/";
+const SS=t=>"https://store.steampowered.com/search/?term="+encodeURIComponent(t);
+const G=[
+{n:"Five Nights at Freddy’s",y:2014,g:"Survival horror",c:"#4a2412",s:"Primer juego de la saga. Eres el guardia nocturno de Freddy Fazbear’s Pizza, con cámaras, puertas y energía limitada. Los animatrónicos se mueven de noche y la historia se descubre en pequeños mensajes y minijuegos.",l:[["Steam",S(319510)]]},
+{n:"Five Nights at Freddy’s 2",y:2014,g:"Survival horror",c:"#3b2a10",s:"Precuela del primero. Sin puertas: se usa una máscara de Freddy y una linterna para sobrevivir en una pizzería nueva con animatrónicos clásicos y renovados.",l:[["Steam",S(332800)]]},
+{n:"Five Nights at Freddy’s 3",y:2015,g:"Survival horror",c:"#1f3a1c",s:"Ambientado en una atracción de terror 30 años después. Un único animatrónico persigue al jugador y se manejan fallos de ventilación y audio. Aporta mucha información de la trama.",l:[["Steam",S(354140)]]},
+{n:"Five Nights at Freddy’s 4",y:2015,g:"Survival horror",c:"#2a1030",s:"Transcurre en una habitación infantil. Se juega con el sonido: hay que escuchar la respiración tras puertas y armarios. Cierra el arco principal de la primera tetralogía.",l:[["Steam",S(389210)]]},
+{n:"FNaF World",y:2016,g:"Spin-off",c:"#12304a",s:"RPG por turnos con versiones caricaturescas de los personajes. Un cambio de tono total; fue retirado y relanzado de forma gratuita.",l:[["Steam",SS("FNaF World")]]},
+{n:"FNaF: Sister Location",y:2016,g:"Survival horror",c:"#4a1420",s:"Trabajas en un complejo subterráneo con animatrónicos de circo. Combina niveles de misión con una noche final tipo clásico. Presenta a la familia Afton con más detalle.",l:[["Steam",S(506610)]]},
+{n:"Freddy Fazbear’s Pizzeria Simulator",y:2017,g:"Spin-off",c:"#4a3a10",s:"Mezcla gestión de pizzería con noches de supervivencia. Tiene un final importante para la historia general de la saga.",l:[["Steam",S(738060)]]},
+{n:"Ultimate Custom Night",y:2018,g:"Survival horror",c:"#30124a",s:"Reto final con más de 50 personajes que se ajustan a tu gusto, de fácil a muy difícil. Es un homenaje a toda la saga.",l:[["Steam",S(871720)]]},
+{n:"FNaF: Help Wanted",y:2019,g:"Realidad virtual",c:"#124a3a",s:"Colección de minijuegos que revisitan escenarios clásicos, pensada para realidad virtual aunque también se puede jugar en pantalla.",l:[["Steam",SS("Five Nights at Freddy's Help Wanted")]]},
+{n:"FNaF AR: Special Delivery",y:2019,g:"Móvil",c:"#4a2a12",s:"Juego de realidad aumentada para móviles: los animatrónicos aparecen en tu entorno real. Hoy sus servidores y contenido pueden haber cambiado.",l:[["Google Play","https://play.google.com/store/search?q=FNaF%20AR&c=apps"],["App Store","https://apps.apple.com/search?term=FNaF%20AR"]]},
+{n:"FNaF: Security Breach",y:2021,g:"Survival horror",c:"#12124a",s:"Primer juego en 3D de mundo abierto. Gregory se esconde en el gran Mega Pizzaplex de noche mientras evita a los animatrónicos y busca la salida.",l:[["Steam",S(747660)]]},
+{n:"FNaF: Security Breach – Ruin",y:2023,g:"Survival horror",c:"#4a1230",s:"Expansión de Security Breach protagonizada por Cassie, que investiga lo ocurrido en el Pizzaplex.",l:[["Steam",SS("Security Breach Ruin")]]},
+{n:"FNaF: Help Wanted 2",y:2023,g:"Realidad virtual",c:"#124a48",s:"Nueva colección de minijuegos con más variedad, entre ellos tareas y escenarios de la saga, con modo VR y también sin VR.",l:[["Steam",SS("Five Nights at Freddy's Help Wanted 2")]]}
+];
+const FAN=[
+["Five Nights at Candy’s","Scott Cawthon no es su autor; creado por Emil Macko. Mismo estilo que FNAF con personajes propios y gran fama en la comunidad.","Steam","Five Nights at Candy's"],
+["The Joy of Creation","Serie de juegos de terror en un bosque con ambiente más oscuro y mecánicas de exploración.","Game Jolt","The Joy of Creation"],
+["Popgoes Evergreen","Fangame con un mundo propio de animatrónicos y una atmósfera cuidada.","Game Jolt","Popgoes Evergreen"],
+["Five Nights at Treasure Island","Fangame con tema pirata y una pizzería ambientada en una isla.","Game Jolt","Five Nights at Treasure Island"],
+["Ultimate Custom Night mods","Muchos creadores comparten modificaciones y minijuegos inspirados en el juego final.","Game Jolt","FNAF"],
+["Más fan-games","Busca por popularidad o por etiquetas como “horror” y “fnaf”.","Game Jolt","fnaf fangame"]];
+const $=id=>document.getElementById(id);
+const box=$("games");
+function ico(g){return g.n.replace(/[^A-Za-z0-9 ]/g,"").split(" ").filter(w=>w.length>1).slice(0,2).map(w=>w[0]).join("")||"FN"}
+function render(){
+ const q=$("q").value.toLowerCase(),f=$("f").value;
+ const r=G.filter(g=>g.n.toLowerCase().includes(q)&&(!f||g.g===f));
+ box.innerHTML=r.map(g=>{const i=G.indexOf(g);return `<div class="card" tabindex="0" onclick="openG(${i})" onkeydown="if(event.key==='Enter')openG(${i})"><div class="art" style="background:linear-gradient(135deg,${g.c},#0a0908)"><em>${g.y}</em>${ico(g)}</div><div class="b"><h3>${g.n}</h3><span class="tag">${g.g}</span><p>${g.s.slice(0,85)}…</p></div></div>`}).join("");
+ $("empty").style.display=r.length?"none":"block";
+}
+function openG(i){
+ const g=G[i];
+ $("mb").innerHTML=`<button class="x" onclick="dlg.close()" aria-label="Cerrar">×</button><h3>${g.n}</h3><span class="tag">${g.y} · ${g.g}</span><h4>Historia</h4><p>${g.s}</p><h4>Conseguir el juego</h4><div class="links">${g.l.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join("")}</div>`;
+ $("dlg").showModal();
+}
+function mk(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function aiSearch(){
+ const raw=$("fq").value.trim().slice(0,300);
+ let name=raw,direct=null,maker="";
+ const hostRe=/^https:\/\/(www\.)?(gamejolt\.com|store\.steampowered\.com|[a-z0-9-]+\.itch\.io|itch\.io)\//i;
+ const md=raw.match(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/);
+ const um=raw.match(/https:\/\/[^\s)]+/);
+ if(md){name=md[1];if(hostRe.test(md[2]))direct=md[2]}
+ else if(um&&hostRe.test(um[0])){direct=um[0];const p=um[0].split("/").filter(Boolean);const i=p.indexOf("games");name=(i>=0&&p[i+1]?p[i+1]:p[p.length-1]).replace(/-/g," ")}
+ const bm=name.match(/^(.+?)\s+by\s+(.+)$/i);
+ if(bm){name=bm[1];maker=bm[2]}
+ name=name.trim().slice(0,80);maker=maker.trim().slice(0,60);
+ const out=$("aiout");out.textContent="";
+ if(!name)return;
+ const card=mk("div","card");
+ const art=mk("div","art",name.split(" ").filter(w=>w.length>1).slice(0,2).map(w=>w[0].toUpperCase()).join("")||"FN");
+ art.style.background="linear-gradient(135deg,#4a2412,#0a0908)";
+ art.appendChild(mk("em","","Fan-game"));
+ const b=mk("div","b");
+ b.appendChild(mk("span","aitag","Resultado de b\u00fasqueda"));
+ b.appendChild(mk("h3","",name));
+ b.appendChild(mk("span","tag","Creador: "+(maker||"consulta la p\u00e1gina del juego")));
+ b.appendChild(mk("p","",direct?"Abre la p\u00e1gina del juego para leer su historia oficial, ver capturas y descargarlo.":"Usa los botones para buscar este fan-game en las tiendas donde se publican y leer su historia oficial."));
+ const l=mk("div","links");
+ const q=encodeURIComponent(name);
+ (direct?[["P\u00e1gina del juego",direct]]:[]).concat([["Game Jolt","https://gamejolt.com/search?q="+q],["Steam","https://store.steampowered.com/search/?term="+q],["itch.io","https://itch.io/search?q="+q],["YouTube","https://www.youtube.com/results?search_query="+encodeURIComponent(name+" fnaf fangame")]]).forEach(x=>{const a=mk("a","",x[0]+" \u2197");a.href=x[1];a.target="_blank";a.rel="noopener";l.appendChild(a)});
+ b.appendChild(l);
+ card.appendChild(art);card.appendChild(b);out.appendChild(card);
+}
+$("fq").addEventListener("keydown",e=>{if(e.key==="Enter")aiSearch()});
+const dlg=$("dlg");
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+$("q").oninput=render;$("f").onchange=render;
+render();
+$("tl").innerHTML=G.map(g=>`<div><b>${g.y}</b> — ${g.n}</div>`).join("");
+$("fan").innerHTML=FAN.map(f=>`<div class="card" style="cursor:default"><div class="b"><h3>${f[0]}</h3><span class="tag">Comunidad</span><p>${f[1]}</p><div class="links"><a href="https://gamejolt.com/search?q=${encodeURIComponent(f[3])}" target="_blank" rel="noopener">Game Jolt ↗</a>${f[2]==="Steam"?`<a href="${SS(f[3])}" target="_blank" rel="noopener">Steam ↗</a>`:""}</div></div></div>`).join("");
+</script>
+</body>
+</html>
